@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
-import { services, contact, logoDark, logoWhite } from "@/lib/site";
+import { services, contact, appUrl } from "@/lib/site";
 import { BtnDot, btnCls } from "./ui";
+import logoDark from "@/assets/marastu-logo.svg.asset.json";
+import logoWhite from "@/assets/marastu-logo-white.svg.asset.json";
 
 const industries = [{ label: "Dental Digital Marketing", href: "https://www.marastu.com/dental-digital-marketing/" }];
 
@@ -26,7 +28,7 @@ export function SiteHeader() {
       <header className="sticky top-0 z-50 h-[4.5rem] px-3 pt-3 sm:px-6">
         <nav aria-label="Main" className={`mx-auto flex max-w-[90rem] items-center justify-between gap-3 rounded-full border px-4 py-2 transition-all duration-700 sm:px-5 ${scrolled || open ? "max-w-6xl border-border bg-background/80 shadow-lift backdrop-blur-xl" : "border-transparent"}`}>
           <Link to="/" aria-label="Marastu — home" className="shrink-0">
-            <img src={onDark || open ? logoWhite : logoDark} alt="Marastu®" width={233} height={36} className="h-7 w-auto transition-opacity duration-500" />
+            <img src={appUrl(onDark || open ? logoWhite.url : logoDark.url)} alt="Marastu®" width={233} height={36} className="h-7 w-auto transition-opacity duration-500" />
           </Link>
           <ul className="hidden items-center gap-1 lg:flex">
             <li><Link to="/" className={linkCls} activeOptions={{ exact: true }} activeProps={{ className: "!bg-[length:100%_1px]" }}>Home</Link></li>

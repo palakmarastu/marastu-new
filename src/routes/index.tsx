@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Compass, BarChart3, MessagesSquare, SlidersHorizontal, Cpu, Globe2, Plus } from "lucide-react";
-import { categories, serviceBySlug, testimonials, verifiedResults, caseStudies, caseStudySlug, reviewLinks, clientLogos, adMediaImg, SITE_URL, contact, blogPosts } from "@/lib/site";
+import { categories, serviceBySlug, testimonials, verifiedResults, caseStudies, caseStudySlug, reviewLinks, clientLogos, SITE_URL, contact, blogPosts } from "@/lib/site";
 import { Arrow, Eyebrow, CtaBand, useReveal, Lines, btnCls, BtnDot } from "@/components/site/ui";
 import { HeroGraphic } from "@/components/site/HeroGraphic";
 import { Testimonials } from "@/components/site/Testimonials";
@@ -64,27 +64,27 @@ function Index() {
       {/* HERO — dark stage, oversized type, Vastu mandala */}
       <section className="grain relative -mt-[4.5rem] overflow-hidden bg-aurora pt-[4.5rem] text-primary-foreground">
         <div aria-hidden className="bg-grid absolute inset-0 [mask-image:linear-gradient(180deg,black,transparent_85%)]" />
-        <div className="relative mx-auto grid max-w-[90rem] gap-6 px-5 pb-10 pt-16 sm:px-10 sm:pt-24 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:content-between lg:pb-12">
-          <div className="lg:col-span-12" style={{ transform: `translateY(${y * -0.15}px)`, opacity: Math.max(0, 1 - y / 800) }}>
-            <h1 className="text-hero mt-4 max-w-[13ch] lg:max-w-none">
+        <div className="relative mx-auto grid max-w-[90rem] items-center gap-10 px-5 pb-12 pt-14 sm:px-10 sm:pt-20 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-7" style={{ transform: `translateY(${y * -0.12}px)`, opacity: Math.max(0, 1 - y / 800) }}>
+            <p className="kicker hero-rise flex items-center gap-3 overflow-hidden text-lime"><span className="flex items-center gap-3"><span className="h-px w-10 bg-lime" />Strategy · Creativity · Technology</span></p>
+            <h1 className="text-hero mt-6">
               <span className="hero-rise block overflow-hidden"><span>Your growth</span></span>
               <span className="hero-rise block overflow-hidden"><span style={{ animationDelay: ".12s" }}>deserves <span className="serif-i hero-shine">more</span></span></span>
               <span className="hero-rise block overflow-hidden"><span style={{ animationDelay: ".24s" }}>than marketing<span className="hero-dot text-rose">.</span></span></span>
             </h1>
-          </div>
-          <div className="pointer-events-none absolute right-[-12%] top-24 w-[85vw] max-w-[44rem] text-primary-foreground opacity-40 sm:opacity-60 lg:right-[-8%] lg:top-[45%] lg:w-[42vw] lg:-translate-y-1/2 lg:opacity-100">
-            <HeroGraphic y={y} />
-          </div>
-          <div className="relative mt-10 grid gap-8 border-t border-primary-foreground/15 pt-8 lg:col-span-12 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-md text-lg text-primary-foreground/75 lg:col-span-5">We combine strategy, creativity and technology to turn digital opportunities into measurable business growth.</p>
-            <div className="flex flex-wrap gap-3 lg:col-span-4">
+            <p className="mt-8 max-w-lg text-lg text-primary-foreground/75">We combine strategy, creativity and technology to turn digital opportunities into measurable business growth.</p>
+            <div className="mt-10 flex flex-wrap gap-3">
               <Link to="/contact-us" className={btnCls("rose")}>Let's Talk Growth <BtnDot /></Link>
               <a href="#expertise" className="group btn text-primary-foreground [--btn-sweep:var(--primary-foreground)] [--btn-sweep-fg:var(--ink)] border border-primary-foreground/30">Explore Our Expertise</a>
             </div>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary-foreground/60 lg:col-span-3 lg:justify-end">
-              {["SEO", "Link Building", "Paid Media", "GA4 & GTM"].map((s) => <li key={s} className="flex items-center gap-2"><span className="h-1 w-1 rotate-45 bg-lime" />{s}</li>)}
-            </ul>
           </div>
+          <div className="relative mx-auto w-full max-w-[34rem] text-primary-foreground lg:col-span-5">
+            <div aria-hidden className="absolute inset-[8%] rotate-45 border border-primary-foreground/10" />
+            <HeroGraphic y={y} />
+          </div>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 border-t border-primary-foreground/15 pt-6 text-sm text-primary-foreground/60 lg:col-span-12">
+            {["SEO", "Link Building", "Paid Media", "GA4 & GTM"].map((s) => <li key={s} className="flex items-center gap-2"><span className="h-1 w-1 rotate-45 bg-lime" />{s}</li>)}
+          </ul>
         </div>
       </section>
 
@@ -268,37 +268,6 @@ function Index() {
             <p className="reveal text-lg text-muted-foreground lg:col-span-4">Read what our clients have to say about the services.</p>
           </div>
           <Testimonials items={testimonials} />
-        </div>
-      </section>
-
-      {/* PARTNERSHIP */}
-      <section className="grain relative overflow-hidden bg-aurora text-primary-foreground">
-        <div aria-hidden className="bg-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(75%_75%_at_30%_50%,black,transparent)]" />
-        <div aria-hidden className="absolute -left-32 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border border-primary-foreground/10" />
-        <div aria-hidden className="absolute -left-10 top-1/2 h-[20rem] w-[20rem] -translate-y-1/2 rounded-full border border-lime/25" />
-        <div className="relative mx-auto grid max-w-[90rem] items-center gap-16 px-5 py-24 sm:px-10 sm:py-36 lg:grid-cols-12">
-          <div className="reveal relative lg:col-span-6">
-            <div className="aspect-[5/4] overflow-hidden border border-primary-foreground/15">
-              <img src={adMediaImg} alt="Marastu and AD Media collaboration" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
-            </div>
-            <span aria-hidden className="absolute -bottom-8 -right-4 grid h-28 w-28 place-items-center rounded-full bg-lime font-display text-6xl font-light text-ink shadow-cta sm:-right-8 sm:h-36 sm:w-36 sm:text-7xl animate-float">+</span>
-            <p className="mt-6 kicker text-primary-foreground/50">Sydney · Surry Hills NSW</p>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <Eyebrow className="text-lime">Australia · Partnership</Eyebrow>
-            <h2 className="mt-6 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em]">Marastu® <span className="serif-i font-normal text-rose">+</span> AD Media</h2>
-            <p className="mt-6 text-xl font-semibold text-primary-foreground/90">A strategic collaboration delivering smarter digital solutions.</p>
-            <p className="mt-5 text-primary-foreground/65">AD Media is a trusted Australian digital marketing agency with a reputation built on transparency, creativity, and measurable results. Together, we bring you the best of both worlds: local strategy and storytelling with global-scale delivery and technical excellence.</p>
-            <ul className="mt-8 divide-y divide-primary-foreground/10 border-y border-primary-foreground/10">
-              {[["Local strategy & storytelling", "On-the-ground insight from a trusted Australian team."], ["Global-scale delivery", "Technical excellence and execution at international scale."], ["One accountable partner", "Strategic thinking with smart, measurable execution."]].map(([t, d]) => (
-                <li key={t} className="reveal flex items-baseline gap-4 py-4">
-                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 rotate-45 bg-lime" />
-                  <p className="text-sm"><span className="font-bold">{t}</span> <span className="text-primary-foreground/55">— {d}</span></p>
-                </li>
-              ))}
-            </ul>
-            <Link to="/collaboration-with-admedia" className={btnCls("lime", "mt-10")}>Explore the partnership <BtnDot /></Link>
-          </div>
         </div>
       </section>
 

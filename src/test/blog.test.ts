@@ -11,10 +11,4 @@ describe("Published blog article addresses", () => {
   it("keeps a unique address for every imported article", () => {
     expect(new Set(blogPosts.map((post) => post.slug)).size).toBe(blogPosts.length);
   });
-  it("uses the published Marastu CDN for article images and inline content", () => {
-    for (const post of blogPosts) {
-      expect(post.image).toMatch(/^https:\/\/www\.marastu\.com\/wp-content\/uploads\//);
-      expect(post.content).not.toContain("/__l5e/");
-    }
-  });
 });

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin } from "lucide-react";
-import { contact, services, reviewLinks, socials, logoWhite } from "@/lib/site";
+import { contact, services, reviewLinks, socials, appUrl } from "@/lib/site";
+import logoWhite from "@/assets/marastu-logo-white.svg.asset.json";
 
 const socialIcon = { LinkedIn: Linkedin, Instagram } as const;
 
@@ -11,7 +12,7 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-[90rem]">
         <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <img src={logoWhite} alt="Marastu®" width={233} height={36} className="mb-6 h-8 w-auto" />
+            <img src={appUrl(logoWhite.url)} alt="Marastu®" width={233} height={36} className="mb-6 h-8 w-auto" />
             <p className="max-w-sm text-primary-foreground/65">A digital marketing agency helping businesses in the USA, UK, Australia, UAE and India grow through SEO, performance marketing and analytics.</p>
             <div className="mt-7 flex gap-3">
               {socials.map((s) => {

@@ -1,7 +1,18 @@
+import caseOrganic from "@/assets/case-organic-growth.png.asset.json";
+import caseLocal from "@/assets/case-local-discovery.png.asset.json";
+import caseAI from "@/assets/case-search-intelligence.png.asset.json";
+import caseSEM from "@/assets/case-patient-search.png.asset.json";
+import caseSocial from "@/assets/case-patient-connections.webp.asset.json";
+import caseDigital from "@/assets/case-connected-strategy.png.asset.json";
+
 export const WP = "https://www.marastu.com/wp-content/uploads";
 export const SITE_URL = "https://www.marastu.com";
-export const logoDark = `${WP}/2024/07/logo.svg`;
-export const logoWhite = `${WP}/2024/07/footer-logo.svg`;
+
+export const appUrl = (url: string) => {
+  if (!url.startsWith("/")) return url;
+  const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+  return url.startsWith(`${base}/`) ? url : `${base}${url}`;
+};
 
 export const contact = {
   india: { city: "Ahmedabad, India", address: "Level 3, Ratnanjali Square, 316, Prernatirth Derasar Rd, Prahlad Nagar, Ahmedabad, India 380015", phone: "+91 82009 82939", tel: "+918200982939" },
@@ -19,7 +30,7 @@ export const reviewLinks = [
   { name: "Clutch", href: "https://clutch.co/profile/marastu", logo: `${WP}/2026/04/clutch-review-logo-v3-1.svg` },
   { name: "Trustpilot", href: "https://www.trustpilot.com/review/marastu.com", logo: `${WP}/2026/04/trustpilot-review-logo-v2-1-1.svg` },
   { name: "Google Reviews", href: "https://www.google.com/search?q=Marastu%C2%AE+Reviews", logo: `${WP}/2026/04/Google-Review-Logo-v2.svg` },
-  { name: "Google Partner", href: "https://www.google.com/partners", logo: "/google-partner-badge.svg" },
+  { name: "Google Partner", href: "https://www.google.com/partners", logo: appUrl("/google-partner-badge.svg") },
 ];
 
 export const tools = ["ga4", "gsc", "google-tag-manager", "semrush-icon", "meta", "hubspot"].map((n) => `${WP}/2026/10/${n}.png`);
@@ -45,12 +56,12 @@ export const verifiedResults = [
 ];
 
 export const caseStudies = [
-  { client: "Enclave Dental", industry: "Dental", focus: "SEO", href: `${SITE_URL}/case-study/enclave-dental-seo/`, img: `${WP}/2026/11/Enclave-Dental-SEO-Growth-Dashboard.png`, title: "How Enclave Dental Built Stronger Organic Visibility With Marastu", summary: "How a Lake Mary, Florida dental practice moved from relying on referrals and paid ads to building a genuine organic search presence in one of Central Florida's most competitive dental markets." },
-  { client: "Enclave Dental", industry: "Dental", focus: "Local SEO", href: `${SITE_URL}/case-study/enclave-dental-local-seo/`, img: `${WP}/2026/10/local-search-visibility.png`, title: "How Marastu Made Enclave Dental Easier to Find in Local Search", summary: "Enclave Dental is a general and cosmetic dental practice in Lake Mary, Florida. Marastu built a local-first search strategy around its Google Business Profile, so nearby patients searching for a dentist can find, call and get directions to the practice." },
-  { client: "Enclave Dental", industry: "Dental", focus: "AI SEO", href: `${SITE_URL}/case-study/enclave-dental-ai-seo/`, img: `${WP}/2026/10/Modern-Teal-Dental-Clinic-Collage.png`, title: "Helping Enclave Dental Build Visibility Across AI Search", summary: "How Marastu approaches AI search visibility for a dental practice across ChatGPT, Google AI Overviews, Perplexity and other AI-powered search experiences." },
-  { client: "Enclave Dental", industry: "Dental", focus: "Google Ads & SEM", href: `${SITE_URL}/case-study/enclave-dental-google-ads-sem/`, img: `${WP}/2026/11/Isometric-Dental-Search-Analytics-Desk.png`, title: "How Marastu Got Enclave Dental in Front of Already-Searching Patients", summary: "Enclave Dental had patients, but no way to reach the ones who didn’t already know it existed — people searching for a dentist near Lake Mary, right now. Marastu built an Ads presence designed to turn that search into a booked patient." },
-  { client: "Enclave Dental", industry: "Dental", focus: "Social Media", href: `${SITE_URL}/case-study/enclave-dental-social-media/`, img: `${WP}/2026/08/Enclave-dental-clinic.webp`, title: "How Marastu Turned Enclave Dental’s Social Presence Into Real Patient Connections", summary: "Enclave Dental had patients, but no consistent presence on the platforms where new ones were already scrolling. Marastu built a social media strategy designed to turn passive followers into real, booked patients." },
-  { client: "Enclave Dental", industry: "Dental", focus: "Digital Marketing", href: `${SITE_URL}/case-study/enclave-dental-digital-marketing/`, img: `${WP}/2026/09/ChatGPT-Image-Sep-11-2026-02_01_29-PM.png`, title: "One Strategy. Five Channels. One Stronger Digital Presence.", summary: "Enclave Dental needed more than individual marketing channels. The goal was to build a connected digital presence where patients could discover the practice, build familiarity and take action when the time was right." },
+  { client: "Enclave Dental", industry: "Dental", focus: "SEO", href: `${SITE_URL}/case-study/enclave-dental-seo/`, img: appUrl(caseOrganic.url), title: "How Enclave Dental Built Stronger Organic Visibility With Marastu", summary: "How a Lake Mary, Florida dental practice moved from relying on referrals and paid ads to building a genuine organic search presence in one of Central Florida's most competitive dental markets." },
+  { client: "Enclave Dental", industry: "Dental", focus: "Local SEO", href: `${SITE_URL}/case-study/enclave-dental-local-seo/`, img: appUrl(caseLocal.url), title: "How Marastu Made Enclave Dental Easier to Find in Local Search", summary: "Enclave Dental is a general and cosmetic dental practice in Lake Mary, Florida. Marastu built a local-first search strategy around its Google Business Profile, so nearby patients searching for a dentist can find, call and get directions to the practice." },
+  { client: "Enclave Dental", industry: "Dental", focus: "AI SEO", href: `${SITE_URL}/case-study/enclave-dental-ai-seo/`, img: appUrl(caseAI.url), title: "Helping Enclave Dental Build Visibility Across AI Search", summary: "How Marastu approaches AI search visibility for a dental practice across ChatGPT, Google AI Overviews, Perplexity and other AI-powered search experiences." },
+  { client: "Enclave Dental", industry: "Dental", focus: "Google Ads & SEM", href: `${SITE_URL}/case-study/enclave-dental-google-ads-sem/`, img: appUrl(caseSEM.url), title: "How Marastu Got Enclave Dental in Front of Already-Searching Patients", summary: "Enclave Dental had patients, but no way to reach the ones who didn’t already know it existed — people searching for a dentist near Lake Mary, right now. Marastu built an Ads presence designed to turn that search into a booked patient." },
+  { client: "Enclave Dental", industry: "Dental", focus: "Social Media", href: `${SITE_URL}/case-study/enclave-dental-social-media/`, img: appUrl(caseSocial.url), title: "How Marastu Turned Enclave Dental’s Social Presence Into Real Patient Connections", summary: "Enclave Dental had patients, but no consistent presence on the platforms where new ones were already scrolling. Marastu built a social media strategy designed to turn passive followers into real, booked patients." },
+  { client: "Enclave Dental", industry: "Dental", focus: "Digital Marketing", href: `${SITE_URL}/case-study/enclave-dental-digital-marketing/`, img: appUrl(caseDigital.url), title: "One Strategy. Five Channels. One Stronger Digital Presence.", summary: "Enclave Dental needed more than individual marketing channels. The goal was to build a connected digital presence where patients could discover the practice, build familiarity and take action when the time was right." },
 ];
 
 export type Tone = "primary" | "lime" | "accent" | "rose";
@@ -152,6 +163,46 @@ export const whatsappHref = (msg = "Hi Marastu, I'd like to talk about growing m
 
 
 // Published Marastu articles imported from the existing blog; no generated copy.
+import blogImage0 from "@/assets/article-9873d5d6d178.jpg.asset.json";
+import blogImage1 from "@/assets/article-90c76068c3f6.jpg.asset.json";
+import blogImage2 from "@/assets/article-7f6f7ce035cf.jpg.asset.json";
+import blogImage3 from "@/assets/article-83a6602ac927.jpg.asset.json";
+import blogImage4 from "@/assets/article-737bceaefd51.jpg.asset.json";
+import blogImage5 from "@/assets/article-de80b378e8bf.jpg.asset.json";
+import blogImage6 from "@/assets/article-1405d9ef5f42.jpg.asset.json";
+import blogImage7 from "@/assets/article-0f3f1c921d02.jpg.asset.json";
+import blogImage8 from "@/assets/article-cc592c5c19e4.jpg.asset.json";
+import blogImage9 from "@/assets/article-368c8812a913.jpg.asset.json";
+import blogImage10 from "@/assets/article-322f1fe39e81.jpg.asset.json";
+import blogImage11 from "@/assets/article-0723ad39ba43.jpg.asset.json";
+import blogImage12 from "@/assets/article-0c0aaae07b65.jpg.asset.json";
+import blogImage13 from "@/assets/article-48ec393fdf66.jpg.asset.json";
+import blogImage14 from "@/assets/article-dde47e009af6.jpg.asset.json";
+import blogImage15 from "@/assets/article-a81c1047c5ea.jpg.asset.json";
+import blogImage16 from "@/assets/article-8e321951932d.jpg.asset.json";
+import blogImage17 from "@/assets/article-082a684430f2.jpg.asset.json";
+import blogImage18 from "@/assets/article-546dc4e700ae.jpg.asset.json";
+const blogMedia: Record<string, string> = {
+"https://www.marastu.com/wp-content/uploads/2026/11/modern-dental-office-treatment-room.jpg": blogImage0.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/teeth-x-ray-image.jpg": blogImage1.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/laptop-on-white-table.jpg": blogImage2.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/stack-of-brown-cardboard-boxes.jpg": blogImage3.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/white-dental-chair-in-clinic.jpg": blogImage4.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/white-spiral-notebook-on-desk.jpg": blogImage5.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/row-of-dental-instruments.jpg": blogImage6.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/laptop-with-charts-on-desk.jpg": blogImage7.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/orange-dental-chair-with-equipment.jpg": blogImage8.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/dentist-chair-in-treatment-room.jpg": blogImage9.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/dental-room-with-desk-and-chair.jpg": blogImage10.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/panoramic-dental-x-ray.jpg": blogImage11.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/laptop-on-desk-website.jpg": blogImage12.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/open-laptop-wooden-desk.jpg": blogImage13.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/smartphone-beside-keyboard.jpg": blogImage14.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/dental-implant-model-with-teeth.jpg": blogImage15.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/qr-code-on-table.jpg": blogImage16.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/performance-analytics-graphs-1.jpg": blogImage17.url,
+"https://www.marastu.com/wp-content/uploads/2026/11/calculator-on-desk.jpg": blogImage18.url,
+};
 export type BlogPost = { slug: string; title: string; excerpt: string; date: string; category: string; readingMinutes: number; image: string; content: string; toc: { id: string; title: string; level: number }[] };
 export const blogPosts: BlogPost[] = [
   {
@@ -1088,10 +1139,38 @@ export const blogPosts: BlogPost[] = [
       }
     ]
   }
-];
+].map((post) => ({ ...post, image: appUrl(blogMedia[post.image] ?? post.image), content: Object.entries(blogMedia).reduce((content, [source, url]) => content.replaceAll(source, appUrl(url)), post.content) }));
 export const blogPostBySlug = (slug: string) => blogPosts.find((post) => post.slug === slug);
 
 // Original case-study detail sections, sanitized at import; counters use published final values.
+import projectImage0 from "@/assets/project-26c5ccf01d1e.webp.asset.json";
+import projectImage1 from "@/assets/project-d094284ed0c7.png.asset.json";
+import projectImage2 from "@/assets/project-ef034dca1dd4.svg.asset.json";
+import projectImage3 from "@/assets/project-9e8275c524f1.png.asset.json";
+import projectImage4 from "@/assets/project-da81d972b6b2.png.asset.json";
+import projectImage5 from "@/assets/project-3ce263474216.svg.asset.json";
+import projectImage6 from "@/assets/project-46681cf3bd03.png.asset.json";
+import projectImage7 from "@/assets/project-a91cfc8d34d8.png.asset.json";
+import projectImage8 from "@/assets/project-773b2578223c.png.asset.json";
+import projectImage9 from "@/assets/project-c2c0e75aeedd.webp.asset.json";
+import projectImage10 from "@/assets/project-d3923227c3f3.png.asset.json";
+import projectImage11 from "@/assets/project-abb2948c728d.png.asset.json";
+import projectImage12 from "@/assets/project-c54de2300e9d.png.asset.json";
+const projectMedia: Record<string, string> = {
+"https://www.marastu.com/wp-content/uploads/2026/08/Dr.-Shachi-Shah-DDS.webp": projectImage0.url,
+"https://www.marastu.com/wp-content/uploads/2026/10/icon-trend.png": projectImage1.url,
+"https://www.marastu.com/wp-content/uploads/2026/08/enclave_dental_logo_86920d0ea9.svg": projectImage2.url,
+"https://www.marastu.com/wp-content/uploads/2026/10/icon-cursor.png": projectImage3.url,
+"https://www.marastu.com/wp-content/uploads/2026/10/Modern-Dental-Clinic-Showcase.png": projectImage4.url,
+"https://www.marastu.com/wp-content/uploads/2023/11/corner-right-01.svg": projectImage5.url,
+"https://www.marastu.com/wp-content/uploads/2026/10/Modern-Teal-Dental-Clinic-Collage.png": projectImage6.url,
+"https://www.marastu.com/wp-content/uploads/2026/10/icon-shield.png": projectImage7.url,
+"https://www.marastu.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-11-2026-02_01_29-PM.png": projectImage8.url,
+"https://www.marastu.com/wp-content/uploads/2026/08/Enclave-dental-clinic.webp": projectImage9.url,
+"https://www.marastu.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-9-2026-10_17_52-AM.png": projectImage10.url,
+"https://www.marastu.com/wp-content/uploads/2026/10/icon-search.png": projectImage11.url,
+"https://www.marastu.com/wp-content/uploads/2026/10/local-search-visibility.png": projectImage12.url,
+};
 export type CaseSection = { id: string; title: string; html: string };
 const originalCaseSections: Record<string, CaseSection[]> = {
   "enclave-dental-ai-seo": [
@@ -1415,4 +1494,4 @@ export const digitalMarketingJourney = [
   { channel: "SEM", stage: "Capture Intent", detail: "Reach potential patients when they are actively searching and ready to act.", slug: "enclave-dental-google-ads-sem" },
   { channel: "Social Media", stage: "Build Trust", detail: "Create familiarity and keep Enclave Dental top of mind.", slug: "enclave-dental-social-media" },
 ];
-export const caseStudySections = (slug: string): CaseSection[] => originalCaseSections[slug] ?? [];
+export const caseStudySections = (slug: string): CaseSection[] => (originalCaseSections[slug] ?? []).map((section) => ({ ...section, html: Object.entries(projectMedia).reduce((content, [source, url]) => content.replaceAll(source, appUrl(url)), section.html) }));

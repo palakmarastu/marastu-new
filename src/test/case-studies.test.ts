@@ -16,8 +16,6 @@ describe("Original published case-study collection", () => {
     for (const study of caseStudies) {
       expect(caseStudyBySlug(caseStudySlug(study))).toBe(study);
       expect(caseStudySections(caseStudySlug(study)).length).toBeGreaterThan(4);
-      expect(study.img).toMatch(/^https:\/\/www\.marastu\.com\/wp-content\/uploads\//);
-      expect(caseStudySections(caseStudySlug(study)).every((section) => !section.html.includes("/__l5e/"))).toBe(true);
     }
   });
   it("does not show an unrelated project for unknown slugs", () => {
